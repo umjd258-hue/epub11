@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Local EPUB Reader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="startScreen" class="screen start-screen">
+    <section class="welcome" aria-labelledby="appTitle">
+      <p class="eyebrow">PRIVATE EPUB READER</p>
+      <h1 id="appTitle">Local EPUB Reader</h1>
+      <p>DRMなしのEPUBを、端末の中だけで読みます。</p>
+      <label class="file-button" for="epubInput">EPUBを開く</label>
+      <input id="epubInput" type="file" accept=".epub,application/epub+zip">
+      <p class="privacy-note">ファイルはアップロードされません</p>
+      <p id="startError" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <main id="readerScreen" class="screen reader-screen" hidden>
+    <header class="reader-header">
+      <button id="closeBookButton" class="text-button" type="button">閉じる</button>
+      <div class="book-heading">
+        <strong id="bookTitle">名称未設定</strong>
+        <span id="progressText">—</span>
+      </div>
+      <button id="settingsButton" class="icon-button" type="button" aria-label="設定を開く">⚙︎</button>
+    </header>
+    <section id="bookViewport" class="book-viewport" aria-label="本文">
+      <iframe id="bookFrame" title="EPUB本文" sandbox="allow-same-origin"></iframe>
+      <div id="loadingPanel" class="loading-panel" hidden>読み込み中…</div>
+      <p id="readerError" class="reader-error" role="alert" hidden></p>
+    </section>
+    <nav class="page-controls" aria-label="ページ移動">
+      <button id="previousButton" type="button" aria-label="前のページ">‹</button>
+      <button id="nextButton" type="button" aria-label="次のページ">›</button>
+    </nav>
+  </main>
+
+  <main id="settingsScreen" class="screen settings-screen" hidden>
+    <header class="settings-header">
+      <button id="settingsBackButton" class="text-button" type="button">‹ 読書に戻る</button>
+      <h1>表示設定</h1>
+      <span aria-hidden="true"></span>
+    </header>
+    <form id="settingsForm" class="settings-form">
+      <section class="setting-card">
+        <div class="setting-heading"><label for="fontSize">文字サイズ</label><output id="fontSizeValue">18px</output></div>
+        <input id="fontSize" type="range" min="12" max="32" step="1" value="18">
+        <div class="preview-size"><span>小</span><span>大</span></div>
+      </section>
+      <section class="setting-card">
+        <div class="setting-heading"><label for="pageMargin">余白</label><output id="pageMarginValue">20px</output></div>
+        <input id="pageMargin" type="range" min="0" max="48" step="2" value="20">
+      </section>
+      <section class="setting-card">
+        <div class="setting-heading"><label for="letterSpacing">文字間隔</label><output id="letterSpacingValue">0.04em</output></div>
+        <input id="letterSpacing" type="range" min="0" max="0.3" step="0.01" value="0.04">
+      </section>
+      <fieldset class="setting-card direction-setting">
+        <legend>ページ送り</legend>
+        <label><input type="radio" name="pageDirection" value="ltr" checked><span>左から右</span></label>
+        <label><input type="radio" name="pageDirection" value="rtl"><span>右から左</span></label>
+      </fieldset>
+      <p class="settings-note">設定と読書位置は、このブラウザ内だけに保存されます。EPUB本体は保存されません。</p>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
